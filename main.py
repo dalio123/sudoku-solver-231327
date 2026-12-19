@@ -115,34 +115,22 @@ def main():
     input_dir = '/input'
     output_dir = '/output'
     
-    # Debug: print what we see
-    print(f"input_dir exists: {os.path.exists(input_dir)}", file=sys.stderr)
-    print(f"output_dir exists: {os.path.exists(output_dir)}", file=sys.stderr)
-    
     # Find the input file
     try:
         input_files = os.listdir(input_dir)
-        print(f"input_files: {input_files}", file=sys.stderr)
-    except FileNotFoundError as e:
-        print(f"input_dir not found: {e}", file=sys.stderr)
+    except FileNotFoundError:
         return
     
     if not input_files:
-        print("no input files", file=sys.stderr)
         return
     
     # Process the single input file for this test case
     input_file = os.path.join(input_dir, input_files[0])
     output_file = os.path.join(output_dir, input_files[0].replace('.in', '.out'))
     
-    print(f"input_file: {input_file}", file=sys.stderr)
-    print(f"output_file: {output_file}", file=sys.stderr)
-    
     # Read all lines from input file
     with open(input_file, 'r') as f:
         lines = f.read().strip().splitlines()
-    
-    print(f"read {len(lines)} lines", file=sys.stderr)
     
     if not lines:
         return
@@ -150,9 +138,7 @@ def main():
     # First line is T (number of puzzles)
     try:
         t = int(lines[0].strip())
-        print(f"T = {t}", file=sys.stderr)
     except ValueError:
-        print("failed to parse T", file=sys.stderr)
         return
     
     # Process each puzzle (9 lines each)
@@ -167,13 +153,9 @@ def main():
             for i in range(0, 81, 9):
                 results.append(solved[i:i+9])
     
-    print(f"writing {len(results)} result lines", file=sys.stderr)
-    
     # Write results
     with open(output_file, 'w') as f:
         f.write('\n'.join(results) + '\n')
-    
-    print("done writing", file=sys.stderr)
 
 
 if __name__ == '__main__':
